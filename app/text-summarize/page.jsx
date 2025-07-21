@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Bot, Send, Sparkles, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function App() {
@@ -103,10 +104,12 @@ function App() {
             <CardContent>
               {loading ? (
                 <div className="flex items-center justify-center h-[calc(100vh-400px)] min-h-[300px]">
-                  <img
-                    src="/images/logo.png"
-                    alt="Loading..."
-                    className="h-16 w-16 animate-[spin_3s_linear_infinite]"
+                  <Image
+                    src="/images/Logo.png"
+                    alt="logo"
+                    className="h-16 w-16 animate-[spin_3s_linear_infinite]" //invert
+                    width={200}
+                    height={60}
                   />
                 </div>
               ) : summary ? (

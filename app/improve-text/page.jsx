@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { ClipboardCopy } from "lucide-react";
+import Image from "next/image";
 
 const InterviewPage = () => {
   const [text, setText] = useState("");
@@ -88,10 +89,12 @@ const InterviewPage = () => {
 
             {loading && (
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <img
-                  src="/images/logo.png"
-                  alt="Loading..."
-                  className="h-12 w-12 animate-[spin_3s_linear_infinite]"
+                <Image
+                  src="/images/Logo.png"
+                  alt="logo"
+                  className="h-16 w-16 animate-[spin_3s_linear_infinite]" //invert
+                  width={200}
+                  height={60}
                 />
               </div>
             )}
