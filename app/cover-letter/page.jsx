@@ -1,69 +1,71 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {GoogleGenerativeAI,HarmCategory,  HarmBlockThreshold} from "@google/generative-ai";
 
 const CoverLetterGenerator = () => {
   const [companyName, setCompanyName] = useState("");
   const [jobTitle, setJobTitle] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [coverLetter, setCoverLetter] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [dots, setDots] = useState("");
+
+  // Animate dots while loading
+  useEffect(() => {
+    if (!loading) {
+      setDots("");
+      return;
+    }
+
+    const interval = setInterval(() => {
+      setDots((prev) => (prev.length >= 3 ? "" : prev + "."));
+    }, 500);
+
+    return () => clearInterval(interval);
+  }, [loading]);
 
   async function generateAns(e) {
     e.preventDefault();
 
-    // Ensure no field is empty
-    
+    if (!companyName.trim() || !jobTitle.trim() || !jobDescription.trim()) return;
 
-    // Show a loading state
-    setCoverLetter("Loading...");
+    setLoading(true);
+    setCoverLetter(""); // clear any previous result
 
-
-e.preventDefault();
-    if (!companyName.trim() || !jobTitle.trim() || !jobDescription.trim())
-      return;
-
-
-    setCoverLetter("Loading...");
-
-
-
-
-     
     console.log("📝 About to POST, text state:", JSON.stringify(jobDescription));
 
-    // var res1='';
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/letter`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ companyName, jobTitle, jobDescription }),
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/letter`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ companyName, jobTitle, jobDescription }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error(`Server error: ${response.status}`);
       }
 
       const data = await response.json();
-     
       const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-   
       console.log("🟢 Server responded with:", text1);
       setCoverLetter(text1 || "No answer returned.");
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setCoverLetter("Error: " + err.message);
+    } finally {
+      setLoading(false);
     }
-
   }
 
-  
-
   return (
-    <div className="min-h-screen   flex flex-col items-center p-6">
+    <div className="min-h-screen flex flex-col items-center p-6">
       <div className="w-full max-w-lg mt-10">
         <h1 className="text-3xl font-bold text-center mb-6">
           AI Cover Letter Generator
@@ -77,7 +79,7 @@ e.preventDefault();
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               placeholder="Enter company name"
-              className="mt-1 "
+              className="mt-1"
             />
           </div>
           <div>
@@ -106,12 +108,18 @@ e.preventDefault();
             Generate Cover Letter
           </Button>
         </form>
-        {coverLetter && (
+
+        {/* Output */}
+        {(loading || coverLetter) && (
           <div className="mt-8">
             <h2 className="text-xl font-semibold mb-2">
               Generated Cover Letter:
             </h2>
-            <Textarea value={coverLetter} readOnly className="w-full " />
+            <Textarea
+              value={loading ? `Loading${dots}` : coverLetter}
+              readOnly
+              className="w-full"
+            />
           </div>
         )}
       </div>

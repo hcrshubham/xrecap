@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import axios from "axios";
+import React, { useState, useEffect } from "react";
 import { Bot, Send, Sparkles, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -12,7 +11,7 @@ function App() {
   const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const generateAns=async(e)=> {
+  const generateAns = async (e) => {
     e.preventDefault();
     console.log("📝 About to POST, text state:", JSON.stringify(text));
 
@@ -21,30 +20,34 @@ function App() {
       return;
     }
 
+    setLoading(true);
+    setSummary("");
+
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/summarize`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-      });
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/summarize`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error(`Server error: ${response.status}`);
       }
 
       const data = await response.json();
-      // Expecting: { candidates: [ { content: { parts: [ { text: "…" } ] } } ] }
       const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
       console.log("🟢 Server responded with:", text1);
       setSummary(text1 || "No answer returned.");
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setSummary("Error: " + err.message);
-    }
-    finally{
+    } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="h-5/6 w-5/6 m-auto bg-gradient-to-br mt-14">
@@ -62,6 +65,7 @@ function App() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Left Card: Input */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -88,6 +92,7 @@ function App() {
             </CardContent>
           </Card>
 
+          {/* Right Card: Summary */}
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -96,7 +101,15 @@ function App() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {summary ? (
+              {loading ? (
+                <div className="flex items-center justify-center h-[calc(100vh-400px)] min-h-[300px]">
+                  <img
+                    src="/images/logo.png"
+                    alt="Loading..."
+                    className="h-16 w-16 animate-[spin_3s_linear_infinite]"
+                  />
+                </div>
+              ) : summary ? (
                 <div className="text-card-foreground leading-relaxed animate-typing h-[calc(100vh-400px)] min-h-[300px] overflow-auto">
                   {summary}
                 </div>
