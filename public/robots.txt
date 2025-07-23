@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/static/
+Disallow: /_next/image/
+Disallow: /_vercel/
+Sitemap: https://xrecap.com/sitemap.xml
