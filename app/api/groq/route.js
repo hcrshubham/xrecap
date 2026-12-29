@@ -23,35 +23,46 @@ export async function POST(request) {
     return NextResponse.json({ error: "Prompt is required" }, { status: 400 });
   }
 
-  const groqResponse = await fetch(
-    "https://api.groq.com/openai/v1/chat/completions",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: prompt },
-        ],
-        temperature: 0.7,
-        max_tokens: 4096,
-      }),
-    }
-  );
+  const models = [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+    "qwen/qwen3.8-27b",
+  ];
+  let data;
+  let groqResponse;
+  let lastError;
 
-  const data = await groqResponse.json();
-  if (!groqResponse.ok) {
-    return NextResponse.json(
+  for (const model of models) {
+    groqResponse = await fetch(
+      "https://api.groq.com/openai/v1/chat/completions",
       {
-        error:
-          data?.error?.message ||
-          `Groq API request failed (${groqResponse.status})`,
-      },
-      { status: groqResponse.status }
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: system },
+            { role: "user", content: prompt },
+          ],
+          temperature: 0.7,
+          max_tokens: 4096,
+        }),
+      }
+    );
+    data = await groqResponse.json();
+    if (groqResponse.ok) break;
+    lastError =
+      data?.error?.message ||
+      `Groq API request failed (${groqResponse.status})`;
+  }
+
+  if (!groqResponse?.ok) {
+    return NextResponse.json(
+      { error: lastError || "Groq API request failed" },
+      { status: groqResponse?.status || 502 }
     );
   }
 
