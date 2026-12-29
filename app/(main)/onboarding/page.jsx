@@ -155,7 +155,7 @@ const cards = [
 
 export default function OnboardingForm() {
   return (
-    <div className="min-h-screen px-4 py-12">
+    <div className="ai-page ai-grid min-h-screen px-4 pb-16 pt-28">
       <div
         className="
           grid
@@ -167,8 +167,7 @@ export default function OnboardingForm() {
           2xl:grid-cols-3
           max-w-7xl
           mx-auto
-          mt-20
-          
+          mt-4
         "
       >
         {cards.map(({ title, description, href, action, gradient }) => (
@@ -178,7 +177,8 @@ export default function OnboardingForm() {
               w-full
               rounded-xl
               overflow-hidden
-              bg-gradient-to-br ${gradient}
+              ai-glass
+              border border-white/10
               p-6
               shadow-xl
               flex
@@ -188,7 +188,7 @@ export default function OnboardingForm() {
           >
             <CardHeader className="text-center mb-4">
               <CardTitle className="text-xl sm:text-2xl">{title}</CardTitle>
-              <CardDescription className="text-white text-sm sm:text-base">
+              <CardDescription className="text-slate-400 text-sm sm:text-base">
                 {description}
               </CardDescription>
             </CardHeader>

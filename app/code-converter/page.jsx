@@ -12,6 +12,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { ClipboardCopy } from "lucide-react";
+import ToolPageShell from "@/components/tool-page-shell";
 
 const CodeConverter = () => {
   const [inputLanguage, setInputLanguage] = useState("");
@@ -64,7 +65,8 @@ const CodeConverter = () => {
   };
 
   return (
-    <div className="mt-20 mx-auto w-5/6 h-screen flex flex-col md:flex-row gap-10 md:gap-16">
+    <ToolPageShell title="Code Converter" description="Translate code between languages while preserving structure and logic.">
+      <div className="flex flex-col gap-10 md:flex-row md:gap-16">
       {/* INPUT */}
       <div className="w-11/12 md:w-2/5 flex flex-col items-center gap-6">
         <Select onValueChange={setInputLanguage}>
@@ -94,7 +96,7 @@ const CodeConverter = () => {
         >
           {loading ? "Converting..." : "Convert"}
         </Button>
-      </div>
+        </div>
 
       <div className="hidden md:flex items-center text-2xl font-bold">
         TO
@@ -135,6 +137,7 @@ const CodeConverter = () => {
         </Button>
       </div>
     </div>
+    </ToolPageShell>
   );
 };
 

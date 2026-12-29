@@ -4,6 +4,8 @@ import React from 'react';
 import { useState } from 'react';
 import SpinnerLoad from '@/components/SpinnerLoad';
 import { askGroq } from "@/lib/groq-client";
+import { ClipboardCopy } from "lucide-react";
+import ToolPageShell from "@/components/tool-page-shell";
 
 const GenAI = () => {
     const [question, setQuestion] = useState("");
@@ -60,7 +62,8 @@ const  generateAns=async()=> {
 
     return (
         <>
-            <div className='min-w-full bg-black h-full'>
+            <ToolPageShell title="AI Roadmap Generator" description="Build a practical six-month plan with milestones and measurable outcomes.">
+            <div className='min-w-full'>
                 {loader ? (
                     <div>
                         <SpinnerLoad />
@@ -91,16 +94,25 @@ const  generateAns=async()=> {
                     {displayQuiz && (
                         <div className='w-full flex flex-col justify-center'>
                             <pre className='rounded-lg mt-10  text-lg text-lime-400'>{answer}</pre>
-                            <button
-                                className='mt-4 w-1/2 px-4 py-2 m-auto bg-green-600 text-white rounded-md'
-                                onClick={downloadQuiz}
-                            >
-                                Download Roadmap
-                            </button>
+                            <div className="mt-4 flex flex-wrap justify-center gap-3">
+                                <button
+                                    className='px-4 py-2 bg-green-600 text-white rounded-md'
+                                    onClick={downloadQuiz}
+                                >
+                                    Download Roadmap
+                                </button>
+                                <button
+                                    className='inline-flex items-center gap-2 px-4 py-2 bg-violet-600 text-white rounded-md'
+                                    onClick={() => navigator.clipboard.writeText(answer)}
+                                >
+                                    <ClipboardCopy className="h-4 w-4" /> Copy Roadmap
+                                </button>
+                            </div>
                         </div>
                     )}
                 </div>
             </div>
+            </ToolPageShell>
         </>
     );
 };

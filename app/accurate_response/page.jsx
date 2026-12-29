@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { askGroq } from "@/lib/groq-client";
+import ToolPageShell from "@/components/tool-page-shell";
 
 const AccurateResponse = () => {
   const [text, setText] = useState("");
@@ -34,7 +35,8 @@ const AccurateResponse = () => {
   }
 
   return (
-    <div className="mt-28 w-full max-w-4xl mx-auto px-4 space-y-6">
+    <ToolPageShell title="Accurate Response" description="Get a complete, structured answer for any query from Groq.">
+      <div className="mx-auto w-full max-w-4xl space-y-6">
       <h1 className="text-center font-bold text-3xl">
         Get the Most Accurate Groq Response
       </h1>
@@ -60,9 +62,10 @@ const AccurateResponse = () => {
           <Button onClick={copyToClipboard} disabled={!res || loading}>
             Copy Response
           </Button>
-        </div>
+          </div>
       )}
     </div>
+    </ToolPageShell>
   );
 };
 

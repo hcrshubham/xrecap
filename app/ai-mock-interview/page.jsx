@@ -6,6 +6,7 @@ import React, { use } from 'react'
 //import Router from 'next/navigation'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import ToolPageShell from '@/components/tool-page-shell'
 
 
 
@@ -22,7 +23,8 @@ const page = () => {
 
     }
   return (
-    <div className='w-full relative top-20  flex flex-col items-center justify-center '>
+    <ToolPageShell title="AI Mock Interview" description="Practice interviews with a voice-powered AI interviewer.">
+    <div className='w-full flex flex-col items-center justify-center'>
     <div className=' w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-white'>
        <h1 className='text-5xl font-bold p-4'>Welcome to AI Interview Prep</h1>
          <p className='text-lg p-4'>Get ready for your next interview with our AI-powered mock interview system. Practice, get feedback, and improve your skills.</p>
@@ -74,6 +76,7 @@ const page = () => {
                   </Card>
                   
     </div>
+    </ToolPageShell>
   )
 }
 

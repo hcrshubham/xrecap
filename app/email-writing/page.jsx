@@ -4,7 +4,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { ClipboardCopy } from "lucide-react";
 import { askGroq } from "@/lib/groq-client";
+import ToolPageShell from "@/components/tool-page-shell";
 
 const EmailWriter = () => {
   const [recipientName, setRecipientName] = useState("");
@@ -64,7 +66,8 @@ const EmailWriter = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-start p-6">
+    <ToolPageShell title="AI Email Writer" description="Create polished, professional emails from a recipient and subject.">
+      <div className="flex flex-col items-center justify-start p-2 sm:p-6">
       <div className="w-full max-w-lg space-y-6 mt-10">
         <h1 className="text-3xl font-bold text-center">AI Email Writer</h1>
 
@@ -72,7 +75,7 @@ const EmailWriter = () => {
           {error && (
             <div className="text-red-500 text-sm font-medium border border-red-500 p-2 rounded">
               {error}
-            </div>
+              </div>
           )}
 
           <div>
@@ -116,11 +119,21 @@ const EmailWriter = () => {
                 readOnly
                 className="w-full min-h-[280px] resize-y p-3 rounded border border-input bg-transparent text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm"
               />
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => navigator.clipboard.writeText(emailContent)}
+                disabled={!emailContent || loading}
+                className="mt-3"
+              >
+                <ClipboardCopy className="h-4 w-4" /> Copy Email
+              </Button>
             </>
           )}
         </div>
       </div>
     </div>
+    </ToolPageShell>
   );
 };
 

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Bot, Send, Sparkles, Type } from "lucide-react";
+import { Bot, ClipboardCopy, Send, Sparkles, Type } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { askGroq } from "@/lib/groq-client";
+import ToolPageShell from "@/components/tool-page-shell";
 
 function App() {
   const [text, setText] = useState("");
@@ -41,12 +42,13 @@ function App() {
   };
 
   return (
-    <div className="h-5/6 w-5/6 m-auto bg-gradient-to-br mt-14">
+    <ToolPageShell title="AI Text Summarizer" description="Condense long content into clear summaries while keeping the important ideas.">
+      <div className="m-auto w-full">
       <div className="m-auto py-8">
         <div className="text-center mb-8 animate-fade-in">
           <div className="flex items-center justify-center mb-4">
             <Bot className="w-12 h-12 text-primary animate-bounce" />
-          </div>
+            </div>
           <h1 className="text-4xl font-bold text-primary mb-2">
             AI Text Summarizer
           </h1>
@@ -85,11 +87,20 @@ function App() {
 
           {/* Right Card: Summary */}
           <Card>
-            <CardHeader>
+            <CardHeader className="flex-row items-center justify-between">
               <CardTitle className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5" />
                 Summary
               </CardTitle>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => navigator.clipboard.writeText(summary)}
+                disabled={!summary || loading}
+              >
+                <ClipboardCopy className="h-4 w-4" /> Copy
+              </Button>
             </CardHeader>
             <CardContent>
               {loading ? (
@@ -116,6 +127,7 @@ function App() {
         </div>
       </div>
     </div>
+    </ToolPageShell>
   );
 }
 

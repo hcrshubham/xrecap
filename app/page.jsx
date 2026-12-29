@@ -206,22 +206,24 @@ import { testimonial } from "@/data/testimonial";
 import { faqs } from "@/data/faqs";
 import Link from "next/link";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, ShieldCheck } from "lucide-react";
 
 export default function Home() {
   return (
-    <div>
-      <div className="grid-background"></div>
+    <div className="ai-page ai-grid overflow-hidden">
       <HeroSection />
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">Powerful Features for your career growth</h2>
+          <div className="mb-12 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-violet-300">AI toolkit</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">Everything you need to move faster</h2>
+          </div>
           <div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
               {features.map((feature, index) => {
                 return (
-                  <Card key={index} className="border-2 hover:border-primary transition-colors duration-300">
+                  <Card key={index} className="ai-glass border border-white/10 transition-all duration-300 hover:-translate-y-1 hover:border-violet-400/30">
                     <CardContent className="pt-6 text-center flex flex-col items-center">
                       <div className="flex flex-col items-center justify-center">
                         {feature.icon}
@@ -237,7 +239,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/50">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             <div className="flex flex-col items-center justify-center space-y-2">
@@ -260,7 +262,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl font-bold mb-4">What Makes it Different From another Platform?</h2>
@@ -284,7 +286,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/50">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">What our Users Say</h2>
           <div>
@@ -325,7 +327,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="w-full py-12 md:py-24 lg:py-32 bg-background">
+      <section className="w-full py-12 md:py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <h2 className="text-3xl font-bold mb-4">Frequently Asked Questions</h2>
@@ -359,7 +361,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <footer className="text-white bg-neutral-900 py-12">
+      <footer className="border-t border-white/10 py-12 text-white">
         <div className="container mx-auto  px-4 text-center text-gray-200">
           <p>©2025 Xrecap</p>
         </div>

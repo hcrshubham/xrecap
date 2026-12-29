@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import { askGroq } from "@/lib/groq-client";
+import { ClipboardCopy } from "lucide-react";
+import ToolPageShell from "@/components/tool-page-shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -54,7 +56,8 @@ const CoverLetterGenerator = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center p-6">
+    <ToolPageShell title="Cover Letter Generator" description="Turn a job title and description into a compelling professional cover letter.">
+      <div className="flex flex-col items-center p-2 sm:p-6">
       <div className="w-full max-w-lg mt-10">
         <h1 className="text-3xl font-bold text-center mb-6">
           AI Cover Letter Generator
@@ -109,10 +112,20 @@ const CoverLetterGenerator = () => {
               readOnly
               className="w-full"
             />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => navigator.clipboard.writeText(coverLetter)}
+              disabled={!coverLetter || loading}
+              className="mt-3"
+            >
+              <ClipboardCopy className="h-4 w-4" /> Copy Cover Letter
+            </Button>
           </div>
         )}
       </div>
     </div>
+    </ToolPageShell>
   );
 };
 

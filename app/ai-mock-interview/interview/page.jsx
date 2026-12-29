@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { Mic, MicOff, Brain, Wand2, Sparkles } from "lucide-react";
+import { Mic, MicOff, Brain, Wand2, Sparkles, Copy, Check } from "lucide-react";
 import { askGroq } from "@/lib/groq-client";
 
 async function fetchAIResponse(promptContent) {
@@ -74,6 +74,7 @@ export default function HomePage() {
   ]);
   const [recognition, setRecognition] = useState(null);
   const [interviewActive, setInterviewActive] = useState(true);
+  const [copiedIndex, setCopiedIndex] = useState(null);
   const containerRef = useRef(null);
 
   // Initialize speech recognition on mount
@@ -203,9 +204,9 @@ export default function HomePage() {
   };
 
   return (
-    <main className="h-screen w-screen bg-gray-900 text-white flex flex-col items-center justify-center">
+    <main className="ai-page ai-grid min-h-screen w-full px-4 pb-16 pt-28 text-white flex flex-col items-center">
       <div className="text-center relative top-5">
-        <h1 className="text-3xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+        <h1 className="text-3xl font-bold bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300 bg-clip-text text-transparent">
           AI Mock Interview
         </h1>
         <p className="text-gray-400 mt-2">
@@ -219,10 +220,10 @@ export default function HomePage() {
         </p>
       </div>
 
-      <div className="mx-auto border-2 mt-5 border-white w-4/5 py-8 flex justify-evenly relative">
+      <div className="ai-glass mx-auto mt-5 w-full max-w-6xl rounded-3xl border border-white/10 py-8 px-4 flex flex-col md:flex-row justify-evenly gap-6 relative">
         <AIAssistantAnimation isListening={isListening} isSpeaking={isSpeaking} />
 
-        <div className="bg-gray-800 rounded-2xl shadow-xl w-1/2 relative flex flex-col">
+        <div className="bg-white/[0.035] border border-white/10 rounded-2xl shadow-xl w-full md:w-1/2 relative flex flex-col">
           <div ref={containerRef} className="h-80 overflow-y-auto p-2">
             {messages.map((msg, idx) => (
               <div
@@ -242,6 +243,24 @@ export default function HomePage() {
                   }`}
                 >
                   <p>{msg.text}</p>
+                  {msg.type === "system" && (
+                    <button
+                      type="button"
+                      title="Copy AI response"
+                      onClick={() => {
+                        navigator.clipboard.writeText(msg.text);
+                        setCopiedIndex(idx);
+                        setTimeout(() => setCopiedIndex(null), 1200);
+                      }}
+                      className="mt-3 inline-flex items-center gap-1 text-xs text-slate-300 hover:text-white"
+                    >
+                      {copiedIndex === idx ? (
+                        <><Check className="h-3 w-3" /> Copied</>
+                      ) : (
+                        <><Copy className="h-3 w-3" /> Copy response</>
+                      )}
+                    </button>
+                  )}
                 </div>
                 {msg.type === "user" && (
                   <div className="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center">
@@ -253,7 +272,7 @@ export default function HomePage() {
           </div>
 
           {/* Controls: Listen button */}
-          <div className="border-t border-gray-700 p-4 bg-gray-800">
+          <div className="border-t border-white/10 p-4 bg-transparent">
             <div className="flex justify-center space-x-4">
               <button
                 onClick={toggleListening}
@@ -283,7 +302,7 @@ export default function HomePage() {
 
       <button
         onClick={endInterview}
-        className="mt-10 px-6 py-3 bg-gradient-to-r from-cyan-500 to-purple-600 text-white rounded-lg shadow-lg hover:from-cyan-400 hover:to-purple-500 transition-colors duration-300"
+        className="mt-10 px-6 py-3 bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white rounded-xl shadow-lg shadow-violet-950/30 hover:from-violet-400 hover:to-fuchsia-400 transition-colors duration-300"
         disabled={!interviewActive}
       >
         End Interview

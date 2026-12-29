@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ClipboardCopy } from "lucide-react";
 import Image from "next/image";
 import { askGroq } from "@/lib/groq-client";
+import ToolPageShell from "@/components/tool-page-shell";
 
 const InterviewPage = () => {
   const [text, setText] = useState("");
@@ -46,7 +47,8 @@ const InterviewPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-8 md:py-16">
+    <ToolPageShell title="Improve Text" description="Refine grammar, clarity, tone, and wording while preserving your meaning.">
+      <div className="flex flex-col items-center justify-center px-2 py-2 sm:px-4">
       <div className="w-full max-w-2xl space-y-8">
         {/* Input Form */}
         <form
@@ -90,7 +92,7 @@ const InterviewPage = () => {
                   width={200}
                   height={60}
                 />
-              </div>
+                </div>
             )}
           </div>
 
@@ -104,6 +106,7 @@ const InterviewPage = () => {
         </div>
       </div>
     </div>
+    </ToolPageShell>
   );
 };
 

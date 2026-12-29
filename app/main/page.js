@@ -6,7 +6,7 @@ import { GiMicrochip, GiBrain } from 'react-icons/gi'
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen relative top-20  px-6 py-12">
+    <div className="ai-page ai-grid min-h-screen px-6 pb-16 pt-28">
       {/* ===== Hero Section ===== */}
       <div className="max-w-4xl mx-auto text-center mb-16">
         <h1 className="text-5xl font-bold text-white sm:text-6xl lg:text-7xl">
