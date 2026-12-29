@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { askGroq } from "@/lib/groq-client";
 import {
   Select,
   SelectContent,
@@ -42,16 +42,11 @@ const CodeConverter = () => {
     setConvertedCode("");
 
     try {
-      const { data } = await axios.post(
-        `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/convert`,
-        { inputLanguage, inputCode, outputLanguage },
-        { headers: { "Content-Type": "application/json" } }
-      );
-
-      let resultText =
-        data.candidates?.[0]?.content?.parts?.[0]?.text ||
-        "         No answer returned.";
-      resultText = resultText.substring(10, resultText.length - 3);
+      const resultText = await askGroq({
+        system:
+          "You convert source code accurately. Return only the converted code with no markdown fences or explanation.",
+        prompt: `Convert this ${inputLanguage} code to ${outputLanguage}:\n\n${inputCode}`,
+      });
       setConvertedCode(resultText);
     } catch (err) {
       console.error(err);

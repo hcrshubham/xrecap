@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import axios from "axios";
+import { askGroq } from "@/lib/groq-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,23 +39,12 @@ const CoverLetterGenerator = () => {
     console.log("📝 About to POST, text state:", JSON.stringify(jobDescription));
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/letter`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ companyName, jobTitle, jobDescription }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      console.log("🟢 Server responded with:", text1);
-      setCoverLetter(text1 || "No answer returned.");
+      const text = await askGroq({
+        system:
+          "You write compelling professional cover letters. Return only the cover letter.",
+        prompt: `Write a cover letter for ${jobTitle} at ${companyName}.\n\nJob description:\n${jobDescription}`,
+      });
+      setCoverLetter(text);
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setCoverLetter("Error: " + err.message);

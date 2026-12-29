@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { ClipboardCopy } from "lucide-react";
 import Image from "next/image";
+import { askGroq } from "@/lib/groq-client";
 
 const InterviewPage = () => {
   const [text, setText] = useState("");
@@ -30,19 +31,12 @@ const InterviewPage = () => {
     setCode("");
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/text`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+      const improvedText = await askGroq({
+        system:
+          "Improve grammar, clarity, tone, and wording while preserving the original meaning. Return only the improved text.",
+        prompt: text,
       });
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      setCode(text1 || "No answer returned.");
+      setCode(improvedText);
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setCode("Error: " + err.message);

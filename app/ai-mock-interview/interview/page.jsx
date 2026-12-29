@@ -4,48 +4,15 @@
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { Mic, MicOff, Brain, Wand2, Sparkles } from "lucide-react";
-
-// Replace with your actual Google Gemini (Text‐Bison) model endpoint and API key
-const GEMINI_API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY;
-const GEMINI_ENDPOINT =
-  `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+import { askGroq } from "@/lib/groq-client";
 
 async function fetchAIResponse(promptContent) {
   try {
-    const body = {
-      
-        messages: [
-          {
-            author: "system",
-            content:
-              "You are an experienced technical interviewer conducting a mock interview. Ask one question at a time, wait for the user's spoken response, and then proceed to the next question. Keep the tone professional and concise.",
-          },
-          {
-            author: "user",
-            content: promptContent,
-          },
-        ],
-      
-     
-    };
-
-    const response = await fetch(GEMINI_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
+    return await askGroq({
+      system:
+        "You are an experienced technical interviewer conducting a mock interview. Ask one question at a time, wait for the user's spoken response, and then proceed to the next question. Keep the tone professional and concise.",
+      prompt: promptContent,
     });
-
-    if (!response.ok) {
-      console.error("Gemini API error:", response.statusText);
-      return "Sorry, I encountered an error. Let's try again.";
-    }
-
-    const data = await response.json();
-    // Gemini’s reply is in data.candidates[0].message.content
-    const aiMessage = data.candidates?.[0]?.message?.content;
-    return aiMessage || "Sorry, I didn't get a response. Please try again.";
   } catch (error) {
     console.error("Error fetching AI response:", error);
     return "Sorry, I encountered an error. Please try again.";

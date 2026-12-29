@@ -1,8 +1,7 @@
-import React from 'react'
-import { SignUp } from '@clerk/nextjs'
+import { redirect } from "next/navigation";
 
 function page() {
-  return <SignUp/>
+  redirect("/login");
 }
 
 export default page

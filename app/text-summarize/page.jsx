@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { askGroq } from "@/lib/groq-client";
 
 function App() {
   const [text, setText] = useState("");
@@ -25,23 +26,12 @@ function App() {
     setSummary("");
 
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/summarize`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text }),
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      console.log("🟢 Server responded with:", text1);
-      setSummary(text1 || "No answer returned.");
+      const summaryText = await askGroq({
+        system:
+          "Summarize the supplied text concisely while preserving the main ideas and important details.",
+        prompt: text,
+      });
+      setSummary(summaryText);
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setSummary("Error: " + err.message);

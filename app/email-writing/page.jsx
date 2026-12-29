@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { askGroq } from "@/lib/groq-client";
 
 const EmailWriter = () => {
   const [recipientName, setRecipientName] = useState("");
@@ -48,19 +49,12 @@ const EmailWriter = () => {
     setEmailContent("");
 
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/email`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ recipientName, subject }),
+      const text = await askGroq({
+        system:
+          "You write polished professional emails. Return only the email content.",
+        prompt: `Write a professional email to ${recipientName} with the subject "${subject}".`,
       });
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-      const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-      setEmailContent(text1 || "No answer returned.");
+      setEmailContent(text);
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setEmailContent("Error: " + err.message);

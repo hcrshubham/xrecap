@@ -2,8 +2,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
-import { ClerkProvider } from "@clerk/nextjs";
-import { dark } from "@clerk/themes";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/react";
 import Head from "next/head";
@@ -68,8 +66,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider appearance={{ baseTheme: dark }}>
-      <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
         {/*
           Note: In Next.js 13.4+, you don't typically need to manually add meta/viewport tags.
           Next.js automatically injects basic <head> metadata (title, description, viewport, icons, etc.)
@@ -106,7 +103,6 @@ export default function RootLayout({ children }) {
             }}
           />
         </body>
-      </html>
-    </ClerkProvider>
+    </html>
   );
 }

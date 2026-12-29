@@ -1,10 +1,9 @@
 "use client"
 
 import React from 'react';
-import axios from 'axios';
 import { useState } from 'react';
 import SpinnerLoad from '@/components/SpinnerLoad';
-import {GoogleGenerativeAI,HarmCategory,  HarmBlockThreshold} from "@google/generative-ai";
+import { askGroq } from "@/lib/groq-client";
 
 const GenAI = () => {
     const [question, setQuestion] = useState("");
@@ -25,22 +24,12 @@ const  generateAns=async()=> {
     }
     // var res1='';
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BACKEND_API_URL}/api/ai/roadmap`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+      const text = await askGroq({
+        system:
+          "Create a practical six-month roadmap with clear phases, weekly/monthly milestones, resources, and measurable outcomes.",
+        prompt: question,
       });
-
-      if (!response.ok) {
-        throw new Error(`Server error: ${response.status}`);
-      }
-
-      const data = await response.json();
-     
-      const text1 = data.candidates?.[0]?.content?.parts?.[0]?.text;
-   
-      console.log("🟢 Server responded with:", text1);
-      setAnswer(text1 || "No answer returned.");
+      setAnswer(text);
     } catch (err) {
       console.error("🛑 Error generating answer:", err);
       setAnswer("Error: " + err.message);
