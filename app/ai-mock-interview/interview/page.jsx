@@ -34,8 +34,9 @@ function AIAssistantAnimation({ isListening, isSpeaking }) {
           <div className="w-full h-full border-4 border-cyan-400 bg-gray-800 flex items-center justify-center">
             <Image
               src="/images/AI_Interviewer.png"
-              alt="AI Logo"
-              fill="cover"
+              alt="AI mock interviewer visual assistant"
+              fill
+              sizes="(max-width: 768px) 100vw, 25vw"
               className="object-cover rounded-lg"
             />
           </div>
@@ -275,8 +276,10 @@ export default function HomePage() {
           <div className="border-t border-white/10 p-4 bg-transparent">
             <div className="flex justify-center space-x-4">
               <button
+                type="button"
                 onClick={toggleListening}
                 disabled={!interviewActive}
+                aria-label={isListening ? "Stop listening" : "Start listening"}
                 className={`p-4 rounded-full transition-all duration-300 ${
                   isListening
                     ? "bg-gradient-to-r from-red-500 to-pink-500 animate-pulse"

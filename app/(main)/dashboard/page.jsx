@@ -153,7 +153,7 @@ const cards = [
   },
 ];
 
-export default function OnboardingForm() {
+export default function Dashboard() {
   return (
     <div className="ai-page ai-grid min-h-screen px-4 pb-16 pt-28">
       <div

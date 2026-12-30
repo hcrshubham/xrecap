@@ -70,7 +70,7 @@ const  generateAns=async()=> {
                     </div>
                 ) : (
                     <div className={`w-full bg-black h-screen flex flex-col items-center gap-4 ${hide}`}>
-                        <h1 className='text-white tracking-wider text-5xl font-sans font-bold mt-56'>DISCUSS ABOUT YOUR GOAL</h1>
+                        <h2 className='text-white tracking-wider text-5xl font-sans font-bold mt-56'>DISCUSS ABOUT YOUR GOAL</h2>
                         <p>Discuss what you want to achieve in next 6 months </p>
                         <p></p>
                         <textarea

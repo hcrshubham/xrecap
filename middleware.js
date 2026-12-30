@@ -5,6 +5,7 @@ const PROTECTED_PATHS = [
   "/accurate_response",
   "/code-converter",
   "/cover-letter",
+  "/dashboard",
   "/onboarding",
   "/email-writing",
   "/generate-roadmap",

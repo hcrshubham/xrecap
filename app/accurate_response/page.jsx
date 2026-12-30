@@ -37,9 +37,9 @@ const AccurateResponse = () => {
   return (
     <ToolPageShell title="Accurate Response" description="Get a complete, structured answer for any query from Groq.">
       <div className="mx-auto w-full max-w-4xl space-y-6">
-      <h1 className="text-center font-bold text-3xl">
+      <h2 className="text-center font-bold text-3xl">
         Get the Most Accurate Groq Response
-      </h1>
+      </h2>
       <form onSubmit={generateAns} className="space-y-4">
         <Textarea
           placeholder="Input your query here"

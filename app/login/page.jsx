@@ -1,5 +1,12 @@
 import Link from "next/link";
 import { LockKeyhole, Sparkles } from "lucide-react";
+import { NOINDEX_FOLLOW_METADATA } from "@/lib/seo";
+
+export const metadata = {
+  title: "Sign In",
+  description: "Sign in to access the protected Xrecap AI workspace.",
+  ...NOINDEX_FOLLOW_METADATA,
+};
 
 export default async function LoginPage({ searchParams }) {
   const params = await searchParams;
@@ -21,7 +28,7 @@ export default async function LoginPage({ searchParams }) {
           </p>
         )}
         <form action="/api/auth/login" method="post" className="mt-6 space-y-4">
-          <input type="hidden" name="next" value={params?.next || "/"} />
+          <input type="hidden" name="next" value={params?.next || "/dashboard"} />
           <div>
             <label htmlFor="username" className="block text-sm font-medium">
               Username

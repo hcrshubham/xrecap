@@ -69,7 +69,7 @@ const EmailWriter = () => {
     <ToolPageShell title="AI Email Writer" description="Create polished, professional emails from a recipient and subject.">
       <div className="flex flex-col items-center justify-start p-2 sm:p-6">
       <div className="w-full max-w-lg space-y-6 mt-10">
-        <h1 className="text-3xl font-bold text-center">AI Email Writer</h1>
+        <h2 className="text-3xl font-bold text-center">AI Email Writer</h2>
 
         <form onSubmit={generateAns} className="space-y-4">
           {error && (

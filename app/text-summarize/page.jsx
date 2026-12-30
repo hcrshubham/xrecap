@@ -49,9 +49,9 @@ function App() {
           <div className="flex items-center justify-center mb-4">
             <Bot className="w-12 h-12 text-primary animate-bounce" />
             </div>
-          <h1 className="text-4xl font-bold text-primary mb-2">
+          <h2 className="text-4xl font-bold text-primary mb-2">
             AI Text Summarizer
-          </h1>
+          </h2>
           <p className="text-muted-foreground">
             Transform long text into concise summaries with AI
           </p>

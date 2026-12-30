@@ -2,107 +2,78 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
+import Footer from "@/components/footer";
+import JsonLd from "@/components/json-ld";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/react";
-import Head from "next/head";
+import {
+  DEVELOPER,
+  DEFAULT_OG_IMAGE,
+  SITE_DEFAULT_DESCRIPTION,
+  SITE_DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  getPersonSchema,
+  getWebsiteSchema,
+} from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const metadata = {
-  metadataBase: new URL("https://xrecap.com"), // Your live domain
-  title: "Xrecap - One Platform for AI-tools",
-  description:
-    "Xrecap - One offers AI-powered tools to streamline tasks like text summarization, code conversion, cover letter generation, career planning, text improvement, and email writing.",
-  keywords: [
-    "AI tools",
-    "text summarization",
-    "code conversion",
-    "cover letter",
-    "career planning",
-    "email writing",
-    "Xrecap",
-  ].join(", "),
-  authors: [{ name: "Xrecap Team", url: "https://xrecap.com" }],
-  creator: "Xrecap Team",
-  publisher: "Xrecap Team",
-  alternates: {
-    canonical: "/", // Ensure you set this per-page as needed
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_DEFAULT_TITLE,
+    template: "%s | Xrecap",
   },
-  robots: {
-    index: true,
-    follow: true,
-    // Optionally noarchive, noimageindex, etc.
-  },
+  description: SITE_DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: DEVELOPER.name, url: DEVELOPER.url }],
+  creator: DEVELOPER.name,
+  publisher: DEVELOPER.name,
   icons: {
-    icon: "/favicon.ico", // Replace with your favicon path
-    apple: "/apple-touch-icon.png", // Optional
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Xrecap - One Platform for AI-tools",
-    description:
-      "Xrecap - One offers AI-powered tools to streamline tasks.",
-    url: "https://xrecap.com",
-    siteName: "Xrecap",
-    images: [
-      {
-        url: "https://xrecap.com/_next/image?url=%2Fimages%2FLogo.png&w=640&q=75", // Replace with your OG image
-        width: 1200,
-        height: 630,
-        alt: "Xrecap - AI-powered productivity tools",
-      },
-    ],
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DEFAULT_DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    images: [DEFAULT_OG_IMAGE],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Xrecap - One Platform for AI-tools",
-    description:
-      "Xrecap - AI-powered tools for productivity.",
-    images: ["https://xrecap.com/_next/image?url=%2Fimages%2FLogo.png&w=640&q=75"], // Same as OG
+    title: SITE_DEFAULT_TITLE,
+    description: SITE_DEFAULT_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE.url],
   },
-  // Optional: Viewport and color-scheme are now handled by Next.js 13.4+
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-        {/*
-          Note: In Next.js 13.4+, you don't typically need to manually add meta/viewport tags.
-          Next.js automatically injects basic <head> metadata (title, description, viewport, icons, etc.)
-          based on the `metadata` export above.
-          You can still use a custom <Head> for additional scripts or non-standard meta tags.
-        */}
-        <body className={inter.className}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="dark"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Header />
-            <main className="min-h-screen">{children}</main>
-            <Toaster richColors />
-            <Analytics />
-          </ThemeProvider>
+      <body className={inter.className}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <Header />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          <Toaster richColors />
+          <Analytics />
+        </ThemeProvider>
 
-          {/* (Optional) Structured Data (e.g., Organization Schema) */}
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Organization",
-                name: "Xrecap",
-                url: "https://xrecap.com",
-                logo: "https://xrecap.com/_next/image?url=%2Fimages%2FLogo.png&w=640&q=75",
-                sameAs: ["https://twitter.com/xrecap"],
-                description:
-                  "AI-powered tools for productivity, career, and automation.",
-              }),
-            }}
-          />
-        </body>
+        <JsonLd data={getWebsiteSchema()} />
+        <JsonLd data={getPersonSchema()} />
+      </body>
     </html>
   );
 }

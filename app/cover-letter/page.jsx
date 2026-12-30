@@ -59,9 +59,9 @@ const CoverLetterGenerator = () => {
     <ToolPageShell title="Cover Letter Generator" description="Turn a job title and description into a compelling professional cover letter.">
       <div className="flex flex-col items-center p-2 sm:p-6">
       <div className="w-full max-w-lg mt-10">
-        <h1 className="text-3xl font-bold text-center mb-6">
+        <h2 className="text-3xl font-bold text-center mb-6">
           AI Cover Letter Generator
-        </h1>
+        </h2>
         <form onSubmit={generateAns} className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-gray-300">

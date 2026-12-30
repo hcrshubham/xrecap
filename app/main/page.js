@@ -2,7 +2,13 @@
 import Link from 'next/link'
 import { FiZap, FiCode } from 'react-icons/fi'
 import { GiMicrochip, GiBrain } from 'react-icons/gi'
-// import { AiOutlineComment, AiOutlineTarget } from 'react-icons/ai'
+import { NOINDEX_FOLLOW_METADATA } from '@/lib/seo'
+
+export const metadata = {
+  title: 'Workspace Hub',
+  description: 'Choose between Xrecap AI tools and the AI mock interview room.',
+  ...NOINDEX_FOLLOW_METADATA,
+};
 
 export default function HomePage() {
   return (
@@ -20,7 +26,7 @@ export default function HomePage() {
    
       <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <Link href="/onboarding">
+        <Link href="/dashboard">
           
             <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-orange-400 to-pink-500 p-6 shadow-xl transition-transform transform hover:scale-[1.02]">
               {/* Icon Row */}

@@ -4,7 +4,7 @@ export async function POST(request) {
   const formData = await request.formData();
   const username = formData.get("username");
   const password = formData.get("password");
-  const next = formData.get("next") || "/";
+  const next = formData.get("next") || "/dashboard";
   const host = request.headers.get("host") || "localhost:3000";
   const protocol = request.headers.get("x-forwarded-proto") || "http";
   const baseUrl = `${protocol}://${host}`;
